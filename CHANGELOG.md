@@ -6,6 +6,8 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
 ### Fixed
 
 - `container_run`/`container_gate`/읽기 전용 도구가 호출자가 넘긴 실행 파일 경로를 확인 전에 실행하던 문제를 수정했습니다. 도구 인자 `runtime`은 `docker`/`podman`/`nerdctl` 이름만 PATH에서 조회하고, 신뢰된 세션 설정인 `PI_CONTAINER_RUNTIME` 환경변수로만 명시적 실행 경로를 허용합니다. 허용되지 않은 경로는 `CONTAINER_RUNTIME_NOT_ALLOWED` 구조화 오류로 거부합니다.
@@ -13,8 +15,6 @@ All notable changes are documented here. The format follows
 - `container_diagnose` 실패 경로에서 비밀 값이 노출되던 문제를 수정했습니다. 실패한 `inspect`의 stdout을 반환하지 않고, 로그·`State.Error`·오류 메시지를 자르기 전에 마스킹합니다.
 - 버전 출력 파싱 실패를 정상 데몬으로 보고하던 문제를 수정해 `RUNTIME_OUTPUT_UNPARSEABLE` 오류와 `daemonReachable: null`로 구분하고, 이미지 목록 전체를 파싱할 수 없을 때는 `IMAGE_LIST_UNPARSEABLE` 오류로 실제 빈 목록과 구분합니다.
 - `container_run`/`container_gate`의 argv 위험도 분류를 `pi-helper-core`의 `classifyCommand`와 컨테이너 어댑터 규칙으로 단일화했습니다.
-
-## [0.1.0] - 2026-12-15
 
 ### Added
 
